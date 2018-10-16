@@ -9,22 +9,29 @@ listed below.
 
 a) bit-wise representation of the basis states. This is absolutely essential
    in terms of memory.
+
 b) Fast gauge-invariant state counting, which can avoid a single jam point. 
    This works easily for 6x6, but becomes slow for 8x6. More details about 
    this is written in the code "construct.cpp". 
+
    It is possible to improve the algorithm for state counting to larger 
    lattices, but I don't have the time.
+
 c) Filters basis states which have no flippable plaquettes, a somewhat 
    historical construct in this case. 
+
 d) The whole Hamiltonian matrix (for arbritrary lambda) is constructed without 
    regard to symmetry.
+
 e) In terms of diagonalization, it can work fast till ~32 spins using the Intel FEAST 
    routine. 
+
    My initial intent of using the FEAST was it's trivial parallelization which
    I thought would be very useful for larger lattices. I quickly became disappointed,
    but the subsequent discussions (see the [link](https://software.intel.com/en-us/forums/intel-math-kernel-library/topic/763139)), it became clear that I had not fully utilized the potential of FEAST. 
- f) Computes a local observable, ie, the flippability of individual plaquettes, summed
-              over the volume for all the eigenvectors.
-         **g) It remains to be understood why the time evolution is independent of the sign of the 
-              lambda. 
 
+f) This set of codes computes a local observable, ie, the flippability of individual plaquettes, 
+   summed over the volume for all the eigenvectors.
+         
+g) It remains to be understood why the time evolution is independent of the sign of the 
+   lambda. 
