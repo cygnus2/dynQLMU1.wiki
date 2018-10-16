@@ -2,10 +2,14 @@ Welcome to the dynQLMU1 wiki! Since I decided to reorganize the folder, I will
 add documentation for better understanding what's going on. The series of codes
 is meant to study the dynamics of U(1) Quantum Link Models in (2+1)-d. 
 
+### CODES1
+
 We start with the case, where we diagonalize the whole Hamiltonian without
 any regard for the symmetries. The set of codes in the folder CODES1/ are
 written to perform this. The main features of this set of programs are
 listed below. 
+
+***
 
 a) bit-wise representation of the basis states. This is absolutely essential
    in terms of memory.
@@ -29,9 +33,15 @@ e) In terms of diagonalization, it can work fast till ~32 spins using the Intel 
    My initial intent of using the FEAST was it's trivial parallelization which
    I thought would be very useful for larger lattices. I quickly became disappointed,
    but the subsequent discussions (see the [link](https://software.intel.com/en-us/forums/intel-math-kernel-library/topic/763139)), it became clear that I had not fully utilized the potential of FEAST. 
-
-f) This set of codes computes a local observable, ie, the flippability of individual plaquettes, 
-   summed over the volume for all the eigenvectors.
-         
-g) It remains to be understood why the time evolution is independent of the sign of the 
+     
+f) It remains to be understood why the time evolution is independent of the sign of the 
    lambda. 
+
+***
+### Calculations
+***
+1. calc_Oflip = #-of-flippable plaquettes/VOL vs eigenstates = (1/V) < k | \sum_l O_l | k >;
+   where O_l = 1(0) if the l-th plaquette is flippable (non-flippable). 
+2. Locschmidt Amplitude and the Locschmidt Echo as defined in eq(6+7) of this [paper](https://arxiv.org/pdf/1709.07461.pdf). 
+   Interestingly, note that historically the term has been used to the time reversibility in unitary
+   quantum evolution in [as defined in Scholarpedia](http://www.scholarpedia.org/article/Loschmidt_echo).
