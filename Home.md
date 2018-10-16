@@ -40,8 +40,9 @@ f) It remains to be understood why the time evolution is independent of the sign
 ***
 ### Calculations
 ***
-1. calc_Oflip = #-of-flippable plaquettes/VOL vs eigenstates = (1/V) < k | \sum_l O_l | k >;
+1. calc_Oflip = #-of-flippable plaquettes/VOL of the eigenstate k = (1/V) < k | \sum_l O_l | k >;
    where O_l = 1(0) if the l-th plaquette is flippable (non-flippable). 
+
 2. Locschmidt Amplitude and the Locschmidt Echo as defined in eq(6+7) of this [paper](https://arxiv.org/pdf/1709.07461.pdf). 
    Interestingly, note that historically the term has been used to the time reversibility in unitary
    quantum evolution in [as defined in Scholarpedia](http://www.scholarpedia.org/article/Loschmidt_echo).
