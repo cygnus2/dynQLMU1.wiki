@@ -11,23 +11,23 @@ listed below.
 
 ***
 
-a) bit-wise representation of the basis states. This is absolutely essential
+1. bit-wise representation of the basis states. This is absolutely essential
    in terms of memory.
 
-b) Fast gauge-invariant state counting, which can avoid a single jam point. 
+2. Fast gauge-invariant state counting, which can avoid a single jam point. 
    This works easily for 6x6, but becomes slow for 8x6. More details about 
    this is written in the code "construct.cpp". 
 
    It is possible to improve the algorithm for state counting to larger 
    lattices, but I don't have the time.
 
-c) Filters basis states which have no flippable plaquettes, a somewhat 
+3. Filters basis states which have no flippable plaquettes, a somewhat 
    historical construct in this case. 
 
-d) The whole Hamiltonian matrix (for arbritrary lambda) is constructed without 
+4. The whole Hamiltonian matrix (for arbritrary lambda) is constructed without 
    regard to symmetry.
 
-e) In terms of diagonalization, it can work fast till ~32 spins using the Intel FEAST 
+5. In terms of diagonalization, it can work fast till ~32 spins using the Intel FEAST 
    routine. 
 
    My initial intent of using the FEAST was it's trivial parallelization which
@@ -46,3 +46,19 @@ f) It remains to be understood why the time evolution is independent of the sign
 2. Locschmidt Amplitude and the Locschmidt Echo as defined in eq(6+7) of this [paper](https://arxiv.org/pdf/1709.07461.pdf). 
    Interestingly, note that historically the term has been used to the time reversibility in unitary
    quantum evolution in [as defined in Scholarpedia](http://www.scholarpedia.org/article/Loschmidt_echo).
+
+***
+
+### CODES2
+
+***
+  In this section, the results from the previous case is improved by using the global Winding Number
+  symmetry. We summarize the salient points as follows:
+
+1. There is a class WindNo, which has the basis states in a given Winding Number (Wx,Wy) sector. 
+
+2. Two crucial features are important for a speed-up: once the basis states are obtained, sort them.
+   This enables a binary search while building up the Hamiltonian, especially since unlike in the spin
+   models, no clear pattern exists in the gauge invariant states.
+
+3. 
