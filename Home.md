@@ -61,4 +61,17 @@ f) It remains to be understood why the time evolution is independent of the sign
    This enables a binary search while building up the Hamiltonian, especially since unlike in the spin
    models, no clear pattern exists in the gauge invariant states.
 
-3. 
+3. In this version, the LAPACK routines are used for diagonalization instead of FEAST. Options for both
+   dsyev and dsyevr are provided. The latter (dsyevr) uses the Relatively Robust Representation algorithm,
+   which is faster, and uses less workspace. On stations with big RAM, one can go up to matrices of 
+   size N ~ 8x10^4 in a few hours. Times will be reported later. 
+
+4. A crucial bit which often causes chaos in the code is the conversion of the matrix in a COLUMN_MAJOR 
+   representation. As of today (Oct 19, 2018), I am making sure that this is completely consistent 
+   in the set of routines in CODES2. There are many subroutines for printing out the eigenvectors to 
+   check this point, all have been checked. For more documentation, refer to the notes in these
+   subroutines.
+
+5. Non-trivial checks of the eigenvalues and eigenvectors are implemented. They involve acting the 
+   Hamiltonian on the eigenvector and subtracting the eigenvalue. But since this requires O(N^3) time,
+   this should be wisely implemented. An option is to randomly select a few eigenvectors and check them.
