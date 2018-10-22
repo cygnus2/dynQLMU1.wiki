@@ -75,3 +75,10 @@ f) It remains to be understood why the time evolution is independent of the sign
 5. Non-trivial checks of the eigenvalues and eigenvectors are implemented. They involve acting the 
    Hamiltonian on the eigenvector and subtracting the eigenvalue. But since this requires O(N^3) time,
    this should be wisely implemented. An option is to randomly select a few eigenvectors and check them.
+
+***
+### Calculations
+***
+ 1. total number of flippable plaquettes as described in the CODES1.
+
+ 2. Calculation of entanglement entropy, as described ![here](https://github.com/cygnus2/dynQLMU1/blob/master/EntE_calc.pdf).
