@@ -81,4 +81,4 @@ f) It remains to be understood why the time evolution is independent of the sign
 ***
  1. total number of flippable plaquettes as described in the CODES1.
 
- 2. Calculation of entanglement entropy, as described ![here](https://github.com/cygnus2/dynQLMU1/blob/master/EntE_calc.pdf).
+ 2. Calculation of entanglement entropy, as described [here](https://github.com/cygnus2/dynQLMU1/blob/master/EntE_calc.pdf).
