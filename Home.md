@@ -82,3 +82,15 @@ f) It remains to be understood why the time evolution is independent of the sign
  1. total number of flippable plaquettes as described in the CODES1.
 
  2. Calculation of entanglement entropy, as described [here](https://github.com/cygnus2/dynQLMU1/blob/master/EntE_calc.pdf).
+
+ 3. The largest lattice I have tried with this code is 12x2 system. This has a Hilbert space of dimension
+    D = 147579. Since we do a full diagonalization, this needs the storage of ~ (1.5 E 5)^2 ~ 2.25 E 10
+    elements. With every element being 64 bits, this amounts to 1.4 E 12 bits = 180 G storage. Taking into
+    account the space for the matrix, as well as the eigenvalues and eigenvectors, this code needs about
+    350 GB of RAM.
+
+    The code takes about 56000 mins ~ 6 days of running time ( using intel optimizations which used more
+    number of processors, this amounted to 6 days of actual running time). 
+
+    This size implies that with translational invariance, we can reach 14x2 (=56 spins) in 1-d and 
+    6x6 (=72 spins) in 2-d.  
